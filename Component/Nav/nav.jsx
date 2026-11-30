@@ -7,8 +7,6 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 const links = [
   { name: "About", id: 0, ref: "/about" },
-  { name: "About", id: 0, ref: "/about" },
-  { name: "Blog", id: 1, ref: "/blog" },
   { name: "Blog", id: 1, ref: "/blog" },
   { name: "Post", id: 1, ref: "/post-blog" },
   { name: "Contacts", id: 2, ref: "/contacts" },
