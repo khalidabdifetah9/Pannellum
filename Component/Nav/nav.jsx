@@ -11,6 +11,7 @@ const links = [
   { name: "Post", id: 1, ref: "/post-blog" },
   { name: "Contacts", id: 2, ref: "/contacts" },
   { name: "Contacts", id: 2, ref: "/contacts" },
+  { name: "Contacts", id: 2, ref: "/contacts" },
 ];
 const Nav = () => {
   const [Id, setId] = useState(null);
