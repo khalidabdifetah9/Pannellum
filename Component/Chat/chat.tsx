@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import { sendMessageToGemini, chatmessage } from "../../app/actions/chat";
+import { sendMessageToGroq, chatmessage } from "../../app/actions/chat";
 import { setTimeout } from "timers";
 const Chat = () => {
   const [chat, setChat] = useState<chatmessage[]>([]);
@@ -19,7 +19,7 @@ const Chat = () => {
     setLoading(true);
     form.reset();
     try {
-      const reply = await sendMessageToGemini(message);
+      const reply = await sendMessageToGroq(message);
       setChat([...chat, { role: "model", text: reply }]);
     } catch (e) {
       const err = e.message;

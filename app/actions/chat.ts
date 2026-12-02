@@ -1,18 +1,19 @@
 "use server";
-
+import { groq } from "@ai-sdk/groq";
+import { generateText } from "ai";
 import { GoogleGenAI } from "@google/genai";
-export interface chatmessage{
-  role:"user"|"model",
-  text:string
+export interface chatmessage {
+  role: "user" | "model";
+  text: string;
 }
 
-const ai = new GoogleGenAI({}); // Reads process.env.GEMINI_API_KEY on the server
+const ai = new GoogleGenAI({});
 
-export async function sendMessageToGemini(prompt: string): Promise<string> {
-  const response = await ai.models.generateContent({
-    model: "gemini-3.8-flash",
-    contents: prompt,
+export async function sendMessageToGroq(prompt: string): Promise<string> {
+  const { text } = await generateText({
+    model: groq("openai/gpt-oss-120b"),
+    prompt: prompt,
   });
 
-  return response.text ?? "No response received.";
+  return text ?? "No response received.";
 }
