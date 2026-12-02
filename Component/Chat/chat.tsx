@@ -1,7 +1,6 @@
 "use client";
 import React, { useState } from "react";
 import { sendMessageToGroq, chatmessage } from "../../app/actions/chat";
-import { setTimeout } from "timers";
 const Chat = () => {
   const [chat, setChat] = useState<chatmessage[]>([]);
   const [err, setError] = useState("");
@@ -20,7 +19,7 @@ const Chat = () => {
     form.reset();
     try {
       const reply = await sendMessageToGroq(message);
-      setChat([...chat, { role: "model", text: reply }]);
+      setChat((prev) => [...prev, { role: "model", text: reply }]);
     } catch (e) {
       const err = e.message;
       console.log(e);
@@ -39,7 +38,7 @@ const Chat = () => {
               key={index}
               className={`w-full flex ${c.role === "user" ? "justify-end" : "justify-start"} overflow-auto`}
             >
-              <p className="max-w-300 text-xl">{c.text}</p>
+              <p className="max-w-300 my-15 text-xl">{c.text}</p>
             </div>
           ))}
           <div className={`w-full "justify-start" overflow-auto`}>
