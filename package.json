@@ -9,11 +9,13 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@ai-sdk/google": "^4.0.130",
     "@ai-sdk/groq": "^4.0.90",
     "@google/genai": "^3.6.1",
     "@prisma/client": "^6.19.3",
     "ai": "^7.0.187",
     "bcryptjs": "^3.0.3",
+    "mammoth": "^1.13.0",
     "mongoose": "^9.9.2",
     "next": "16.3.0",
     "next-auth": "^4.24.15",

@@ -39,7 +39,7 @@ const Chat = () => {
               key={index}
               className={`w-full flex ${c.role === "user" ? "justify-end" : "justify-start"} overflow-auto`}
             >
-              <p className="max-w-100 text-xl">{c.text}</p>
+              <p className="max-w-300 text-xl">{c.text}</p>
             </div>
           ))}
           <div className={`w-full "justify-start" overflow-auto`}>
