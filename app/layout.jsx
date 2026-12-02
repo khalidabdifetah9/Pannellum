@@ -19,7 +19,7 @@ export default function RootLayout({ children }) {
       <body className={`min-h-full flex flex-col ${poppins.className}`}>
         <AuthProvider>
           <div className="w-full mx-auto max-w-370">
-            <Nav />
+            {/* <Nav /> */}
             {children}
             </div>
         </AuthProvider>
