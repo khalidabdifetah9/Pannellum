@@ -1,11 +1,20 @@
-import mongoose from "mongoose";
+import { PrismaClient } from "../app/generated/prisma/client";
+import { PrismaPg } from "@prisma/adapter-pg";
 
-export const connect = async () => {
-  try {
-    await mongoose.connect(process.env.MONGO);
-    console.log("MongoDB connected!");
-  } catch (e) {
-    console.error("MongoDB error:", e);
-    throw e;
-  }
-};
+const globalForPrisma = globalThis;
+
+function createPrismaClient() {
+  const adapter = new PrismaPg({
+    connectionString: process.env.DATABASE_URL,
+  });
+
+  return new PrismaClient({ adapter });
+}
+
+export const prisma = globalForPrisma.prisma ?? createPrismaClient();
+
+if (process.env.NODE_ENV !== "production") {
+  globalForPrisma.prisma = prisma;
+}
+
+export default prisma;
