@@ -1,6 +1,10 @@
-let arrs = ["taed", 2, 3, 4];
+import { NextResponse,NextRequest } from "next/server";
+interface PostBody{
+    name:string,
+    age:number
+}
+async function POST(req:NextRequest) {
 
-console.log(arrs[0])
-console.log(arrs[0])
-console.log(arrs[0])
-console.log(arrs[0])
+    const body = await(req.json()) as PostBody
+    
+}

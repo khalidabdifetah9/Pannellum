@@ -4,7 +4,7 @@ import Nav from "../Component/Nav/nav";
 const Page = () => {
   return (
     <>
-      <Chat />
+      <Hero />
     </>
   );
 };

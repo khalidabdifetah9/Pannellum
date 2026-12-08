@@ -18,11 +18,11 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    return NextResponse.json({ ok: true, data: add }, { status: 201 });
+    return NextResponse.json({data: add,message:"Blog Posted" }, { status: 201 });
   } catch (error) {
     console.error("POST /api/postb error:", error);
     return NextResponse.json(
-      { ok: false, error: "Invalid JSON body" },
+      { ok: false, message: "Invalid JSON body" },
       { status: 400 },
     );
   }

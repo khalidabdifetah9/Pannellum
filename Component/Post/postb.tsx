@@ -15,7 +15,7 @@ const PostB = () => {
     const img = data.get("path").toString().trim();
     const des = data.get("des").toString().trim();
     setLoading(true);
-    formdata.reset();
+
     try {
       const res = await fetch("/api/postb", {
         method: "POST",
@@ -24,13 +24,16 @@ const PostB = () => {
         },
         body: JSON.stringify({ title, img, des }),
       });
+      const dataa = await res.json();
       if (!res.ok) {
         throw new Error("unable to send");
       }
-      setError({ con: true, mesg: "Post Submited" });
+      setError({ con: true, mesg: dataa.message });
+      formdata.reset();
     } catch (e) {
-      const err = e.message;
-      setError(err || "can't post some is wrong");
+      const err = e;
+      console.log(err);
+      setError({ con: false, mesg: e || "some went wrong" });
     } finally {
       setLoading(false);
     }

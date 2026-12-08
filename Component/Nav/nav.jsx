@@ -4,7 +4,7 @@ import Link from "next/link";
 import { signOut } from "next-auth/react";
 import { useSession } from "next-auth/react";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 const links = [
   { name: "About", id: 0, ref: "/about" },
   { name: "Blog", id: 1, ref: "/blog" },
@@ -17,7 +17,7 @@ const Nav = () => {
     setId(tati);
   };
   const session = useSession();
-  const route = useRouter();
+  const route = usePathname();
   return (
     <>
       <nav className="flex fixed left-0 top-0 z-100  bg-black w-full px-53 py-10 items-center justify-between text-[rgba(255,255,255,0.7)]">
@@ -30,7 +30,7 @@ const Nav = () => {
               <Link
                 onClick={() => handelclick(index)}
                 href={link.ref}
-                className={`${Id === index ? "text-[#F87171]" : "text-white"}`}
+                className={`${route === link.ref ? "text-[#F87171]" : "text-white"}`}
               >
                 {link.name}
               </Link>
