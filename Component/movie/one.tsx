@@ -2,13 +2,12 @@ import React from "react";
 import Image from "next/image";
 import { GetMovies } from "../../utils/getmovies";
 
-const OneMovie = async ({id}) => {
+const OneMovie = async ({ id }) => {
   const res = await GetMovies(`https://api.themoviedb.org/3/movie/${id}`);
-  console.log(res.backdrop_path);
-  if (!res.success) {
-    return <p className="mt-[30vh] text-center ">{res.status_message}</p>;
+  if (!res.backdrop_path) {
+    return <p className="mt-[30vh] text-center ">Id not found</p>;
   }
-  console.log("got to find someone");
+  console.log(res)
   return (
     <section className="mt-[12vh] flex space-x-15">
       <div className="w-full h-160 relative">
