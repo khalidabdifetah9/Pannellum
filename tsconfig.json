@@ -30,7 +30,7 @@
     "**/*.mts",
     "**/*.ts",
     "**/*.tsx"
-  ],
+, "utils/getmovies.js"  ],
   "exclude": [
     "node_modules"
   ]

@@ -10,7 +10,7 @@ const links = [
   { name: "Blog", id: 1, ref: "/blog" },
   { name: "Post", id: 1, ref: "/post-blog" },
   { name: "Contacts", id: 2, ref: "/contacts" },
-  { name: "Contacts", id: 2, ref: "/contacts" },
+  { name: "Movies", id: 2, ref: "/movies" },
 ];
 const Nav = () => {
   const [Id, setId] = useState(null);

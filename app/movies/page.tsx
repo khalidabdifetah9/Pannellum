@@ -1,9 +1,7 @@
-import React from 'react'
-
+import React from "react";
+import MoviePage from "../../Component/movie/movie";
 const Movies = () => {
-  return (
-    <div>Movies</div>
-  )
-}
+  return <MoviePage />;
+};
 
-export default Movies
+export default Movies;

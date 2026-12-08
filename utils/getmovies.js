@@ -10,5 +10,3 @@ export async function GetMovies(url) {
 
   return data;
 }
-
-GetMovies();
